@@ -1,0 +1,51 @@
+# Quantum Computing Foundations
+
+A hands-on study repository by **Md Abdul Basheed**, an MCA student at
+Aurora's Post Graduate College, Hyderabad, building the mathematical and
+programming foundations for research in quantum computing.
+
+The goal of this repository is simple: understand every idea twice — once
+as mathematics, and once as code that actually runs. Each topic therefore
+comes with a short note, a runnable example, and tests that check the
+physics (normalisation, unitarity, and measurement probabilities).
+
+## What is here
+
+| Topic | Note | Example |
+|---|---|---|
+| Qubits as vectors, gates as matrices | [notes/01-linear-algebra-for-qubits.md](notes/01-linear-algebra-for-qubits.md) | [examples/01_superposition.py](examples/01_superposition.py) |
+| Entanglement and the Bell state | [notes/02-entanglement-bell-state.md](notes/02-entanglement-bell-state.md) | [examples/02_bell_state.py](examples/02_bell_state.py) |
+| Amplitude amplification (Grover, 2 qubits) | [notes/03-grover-search.md](notes/03-grover-search.md) | [examples/03_grover_two_qubit.py](examples/03_grover_two_qubit.py) |
+
+The core simulator in [`quantum_foundations/simulator.py`](quantum_foundations/simulator.py)
+is a small state-vector simulator written from scratch with NumPy — no
+quantum SDK required — so every gate can be read as the matrix it is.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python examples/01_superposition.py
+python examples/02_bell_state.py
+python examples/03_grover_two_qubit.py
+python -m unittest discover -s tests -v
+```
+
+Expected highlights:
+
+- Superposition: a Hadamard on |0⟩ gives P(0) = P(1) = 0.5.
+- Bell state: measurement outcomes are only `00` and `11`, each with
+  probability 0.5 — the signature of entanglement.
+- Grover (2 qubits, one marked item): a single iteration finds the marked
+  item with probability 1.0.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md). Milestone 1 (qubits, gates, entanglement,
+first algorithm) is complete; next are Qiskit implementations of the same
+circuits, quantum Fourier transform, and a first small research-style
+project with a written report.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
