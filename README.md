@@ -17,6 +17,7 @@ physics (normalisation, unitarity, and measurement probabilities).
 | Entanglement and the Bell state | [notes/02-entanglement-bell-state.md](notes/02-entanglement-bell-state.md) | [examples/02_bell_state.py](examples/02_bell_state.py) |
 | Amplitude amplification (Grover, 2 qubits) | [notes/03-grover-search.md](notes/03-grover-search.md) | [examples/03_grover_two_qubit.py](examples/03_grover_two_qubit.py) |
 | The same circuits in Qiskit | [notes/04-qiskit-and-qubit-ordering.md](notes/04-qiskit-and-qubit-ordering.md) | [qiskit_examples/](qiskit_examples/) |
+| Deutsch–Jozsa: constant vs balanced in one query | [notes/05-deutsch-jozsa.md](notes/05-deutsch-jozsa.md) | [examples/04_deutsch_jozsa.py](examples/04_deutsch_jozsa.py) |
 
 The core simulator in [`quantum_foundations/simulator.py`](quantum_foundations/simulator.py)
 is a small state-vector simulator written from scratch with NumPy — no

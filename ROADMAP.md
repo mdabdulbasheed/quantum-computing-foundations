@@ -16,7 +16,8 @@ and a written note explaining the idea in plain language.
 ## Milestone 2 — Qiskit and standard algorithms
 
 - [x] Re-implement Milestone 1 circuits in Qiskit and compare results
-- [ ] Deutsch–Jozsa and Bernstein–Vazirani
+- [x] Deutsch–Jozsa (NumPy + Qiskit, constant vs balanced in one query)
+- [ ] Bernstein–Vazirani
 - [ ] Quantum Fourier transform and phase estimation
 - [ ] Shor's algorithm (small instance, e.g. factoring 15) with a report
 

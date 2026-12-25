@@ -55,6 +55,49 @@ def grover_circuit() -> QuantumCircuit:
     return circuit
 
 
+def deutsch_jozsa_circuit(n_inputs: int, oracle: str) -> QuantumCircuit:
+    """Deutsch-Jozsa circuit for a named oracle.
+
+    oracle is one of:
+      "constant0"       f(x) = 0
+      "constant1"       f(x) = 1
+      "balanced_parity" f(x) = parity (XOR) of all input bits
+
+    The ancilla is the last qubit (index n_inputs). Measure the input
+    qubits: all zeros means constant, anything else means balanced.
+    """
+    if oracle not in ("constant0", "constant1", "balanced_parity"):
+        raise ValueError(f"unknown oracle: {oracle}")
+    ancilla = n_inputs
+    circuit = QuantumCircuit(n_inputs + 1)
+    # Ancilla into |-> for phase kickback; inputs into superposition.
+    circuit.x(ancilla)
+    circuit.h(ancilla)
+    circuit.h(range(n_inputs))
+    # The single oracle query.
+    if oracle == "constant1":
+        circuit.x(ancilla)
+    elif oracle == "balanced_parity":
+        for qubit in range(n_inputs):
+            circuit.cx(qubit, ancilla)
+    # Interference layer.
+    circuit.h(range(n_inputs))
+    return circuit
+
+
+def input_probabilities(circuit: QuantumCircuit, n_inputs: int) -> dict[str, float]:
+    """Probabilities of the input register, summed over the ancilla.
+
+    Qiskit bitstrings are little-endian (qubit 0 rightmost) and the
+    ancilla is the highest qubit, so it is the leftmost character.
+    """
+    result: dict[str, float] = {}
+    for bitstring, probability in probabilities(circuit).items():
+        label = bitstring[1:]  # drop the ancilla bit
+        result[label] = result.get(label, 0.0) + probability
+    return dict(sorted(result.items()))
+
+
 def probabilities(circuit: QuantumCircuit) -> dict[str, float]:
     """Exact measurement probabilities, as {bitstring: probability}."""
     state = Statevector.from_instruction(circuit)
