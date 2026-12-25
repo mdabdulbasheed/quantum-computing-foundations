@@ -18,7 +18,8 @@ and a written note explaining the idea in plain language.
 - [x] Re-implement Milestone 1 circuits in Qiskit and compare results
 - [x] Deutsch–Jozsa (NumPy + Qiskit, constant vs balanced in one query)
 - [x] Bernstein–Vazirani (NumPy + Qiskit, hidden string in one query)
-- [ ] Quantum Fourier transform and phase estimation
+- [x] Quantum Fourier transform (NumPy + Qiskit, periodicity to peaks)
+- [ ] Quantum phase estimation
 - [ ] Shor's algorithm (small instance, e.g. factoring 15) with a report
 
 ## Milestone 3 — Noise, error correction, and research reading

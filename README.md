@@ -19,6 +19,7 @@ physics (normalisation, unitarity, and measurement probabilities).
 | The same circuits in Qiskit | [notes/04-qiskit-and-qubit-ordering.md](notes/04-qiskit-and-qubit-ordering.md) | [qiskit_examples/](qiskit_examples/) |
 | Deutsch–Jozsa: constant vs balanced in one query | [notes/05-deutsch-jozsa.md](notes/05-deutsch-jozsa.md) | [examples/04_deutsch_jozsa.py](examples/04_deutsch_jozsa.py) |
 | Bernstein–Vazirani: hidden string in one query | [notes/06-bernstein-vazirani.md](notes/06-bernstein-vazirani.md) | [examples/05_bernstein_vazirani.py](examples/05_bernstein_vazirani.py) |
+| Quantum Fourier Transform: periodicity to peaks | [notes/07-quantum-fourier-transform.md](notes/07-quantum-fourier-transform.md) | [examples/06_qft.py](examples/06_qft.py) |
 
 The core simulator in [`quantum_foundations/simulator.py`](quantum_foundations/simulator.py)
 is a small state-vector simulator written from scratch with NumPy — no
@@ -51,8 +52,10 @@ Expected highlights:
 See [ROADMAP.md](ROADMAP.md). Milestone 1 (qubits, gates, entanglement,
 first algorithm) is complete, and Milestone 2 has begun with Qiskit
 implementations of the same circuits, verified against the NumPy
-simulator by tests. Next: Deutsch–Jozsa, quantum Fourier transform,
-and a first small research-style project with a written report.
+simulator by tests. Deutsch–Jozsa, Bernstein–Vazirani, and the Quantum
+Fourier Transform are done; next are quantum phase estimation, Shor's
+algorithm on a small instance, and a first small research-style
+project with a written report.
 
 ## Licence
 

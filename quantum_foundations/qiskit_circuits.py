@@ -15,6 +15,7 @@ match either way — see notes/04-qiskit-and-qubit-ordering.md.
 from __future__ import annotations
 
 from qiskit import QuantumCircuit
+from qiskit.circuit.library import QFTGate
 from qiskit.quantum_info import Statevector
 
 
@@ -106,6 +107,19 @@ def bernstein_vazirani_circuit(secret: str) -> QuantumCircuit:
         if bit == "1":
             circuit.cx(n_inputs - 1 - position, ancilla)
     circuit.h(range(n_inputs))
+    return circuit
+
+
+def qft_circuit(n_qubits: int, inverse: bool = False) -> QuantumCircuit:
+    """Quantum Fourier Transform circuit (Qiskit's QFTGate).
+
+    Decomposed, this is Hadamards + controlled phase rotations + swaps.
+    Its statevector matches the NumPy qft_matrix in qft.py exactly,
+    which the tests verify.
+    """
+    circuit = QuantumCircuit(n_qubits)
+    gate = QFTGate(n_qubits)
+    circuit.append(gate.inverse() if inverse else gate, range(n_qubits))
     return circuit
 
 
