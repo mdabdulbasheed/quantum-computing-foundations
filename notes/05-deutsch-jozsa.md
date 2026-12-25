@@ -16,7 +16,7 @@ Worst case: **2^(n-1) + 1 evaluations** — for n = 30, over 500 million.
 
 Deutsch and Jozsa (1992) showed a quantum computer needs **exactly one
 evaluation**, for any n. It was the first proof that quantum computers
-can be exponentially faster at a (admittedly artificial) task, and it
+can be exponentially faster at an (admittedly artificial) task, and it
 introduced the techniques later algorithms build on.
 
 ## The trick: phase kickback + interference

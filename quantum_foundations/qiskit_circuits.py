@@ -85,6 +85,30 @@ def deutsch_jozsa_circuit(n_inputs: int, oracle: str) -> QuantumCircuit:
     return circuit
 
 
+def bernstein_vazirani_circuit(secret: str) -> QuantumCircuit:
+    """Bernstein-Vazirani circuit recovering the hidden string `secret`.
+
+    Oracle: CNOT from each input qubit where the secret has a 1 into
+    the ancilla, computing f(x) = s . x (mod 2). Qiskit displays qubit
+    0 as the rightmost bit, so the secret's leftmost character maps to
+    the highest input qubit; the measured input bitstring then equals
+    the secret exactly. Ancilla is qubit len(secret).
+    """
+    if not secret or any(bit not in "01" for bit in secret):
+        raise ValueError("secret must be a non-empty string of 0s and 1s")
+    n_inputs = len(secret)
+    ancilla = n_inputs
+    circuit = QuantumCircuit(n_inputs + 1)
+    circuit.x(ancilla)
+    circuit.h(ancilla)
+    circuit.h(range(n_inputs))
+    for position, bit in enumerate(secret):
+        if bit == "1":
+            circuit.cx(n_inputs - 1 - position, ancilla)
+    circuit.h(range(n_inputs))
+    return circuit
+
+
 def input_probabilities(circuit: QuantumCircuit, n_inputs: int) -> dict[str, float]:
     """Probabilities of the input register, summed over the ancilla.
 
